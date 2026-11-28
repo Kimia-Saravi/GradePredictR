@@ -1,0 +1,23 @@
+Package: GradePredictR
+Type: Package
+Title: Student Grade Prediction and Model Evaluation by Cross-Validation
+Version: 0.1.0
+Authors@R: c(
+    person("Zidu", "Peng", email = "zpeng9@student.gsu.edu", role = "aut"),
+    person("Kimia", "Daliran Saravi", email = "kdaliransaravi1@student.gsu.edu",
+           role = c("aut", "cre")),
+    person("Qiaoting", "Gao", email = "qgao3@student.gsu.edu", role = "aut"))
+Description: Prepares the UCI Student Performance (mathematics) data, fits
+    simple and extended linear regression models for the final grade G3, and
+    evaluates their out-of-sample prediction error with K-fold
+    cross-validation and repeated random train/test splits. The
+    cross-validation loops, fold assignment and error metrics (MSE, RMSE, MAE)
+    are implemented directly in the package.
+License: MIT + file LICENSE
+Encoding: UTF-8
+Depends: R (>= 4.0.0)
+Imports: stats, utils
+Suggests: testthat (>= 3.0.0), boot, knitr, rmarkdown
+Config/testthat/edition: 3
+VignetteBuilder: knitr
+RoxygenNote: 7.3.2
