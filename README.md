@@ -21,7 +21,7 @@ An R package that predicts the final mathematics grade (`G3`) of secondary-schoo
 ```r
 # from GitHub (replace with the group's repository URL)
 # install.packages("remotes")
-remotes::install_github("OWNER/GradePredictR", ref = "v0.1.0", build_vignettes = TRUE)
+remotes::install_github("Kimia-Saravi/GradePredictR", ref = "v0.1.0", build_vignettes = TRUE)
 
 # or from a local copy of the source folder
 install.packages(".", repos = NULL, type = "source")
