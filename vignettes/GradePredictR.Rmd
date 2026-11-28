@@ -1,0 +1,98 @@
+---
+title: "Predicting student grades and comparing models with GradePredictR"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Predicting student grades and comparing models with GradePredictR}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
+```
+
+## The problem
+
+A school wants to know how well a short list of student characteristics
+predicts the final mathematics grade `G3` (scale 0 to 20), **without** using
+the earlier period grades `G1` and `G2`. We compare two linear regressions:
+
+* **Model A (simple):** `G3 ~ studytime + absences + failures`
+* **Model B (extended):** adds `age`, `schoolsup` (extra school support) and
+  `higher` (wants higher education)
+
+A model that fits the training data well can still predict new students
+badly, so we estimate the *out-of-sample* error with cross-validation.
+
+## Data
+
+```{r data}
+library(GradePredictR)
+d <- load_student_math()
+dim(d)
+head(d)
+```
+
+The data are the UCI *Student Performance* data for the mathematics course
+(395 students). `prepare_grade_data()` keeps the response and the six
+predictors, encodes the yes/no columns as factors and drops incomplete rows.
+
+## Fit and predict
+
+```{r fit}
+fit_a <- fit_grade_model(d, "simple")
+fit_b <- fit_grade_model(d, "extended")
+round(coef(fit_a), 3)
+head(predict_grade(fit_b, d))
+```
+
+Past failures are by far the strongest signal: each previous class failure
+lowers the predicted grade by about two points, while `studytime` and
+`absences` have small coefficients. These are in-sample fits only.
+
+## Five-fold cross-validation
+
+`cv_grade()` assigns each student to one of `K` folds, trains on the other
+folds and predicts the held-out fold.
+
+```{r cv}
+cv_a <- cv_grade(d, "simple",   K = 5, seed = 8670)
+cv_b <- cv_grade(d, "extended", K = 5, seed = 8670)
+cv_a
+cv_b
+```
+
+`RMSE` is on the grade scale (points out of 20): a typical prediction is off
+by about that many points. The model with the smaller cross-validated error
+predicts new students better. Because the folds are random, repeat the
+procedure and look at the spread:
+
+```{r cv-repeat}
+cv_b10 <- cv_grade(d, "extended", K = 5, repeats = 20, seed = 8670)
+cv_b10$metrics
+```
+
+## Repeated random 80/20 splits
+
+```{r splits}
+sp_a <- repeated_split_grade(d, "simple",   n_sim = 100, seed = 8670)
+sp_b <- repeated_split_grade(d, "extended", n_sim = 100, seed = 8670)
+rbind(A = sp_a$summary, B = sp_b$summary)
+```
+
+`RMSE_sd` shows how much the estimate changes from one random split to
+another. If the difference between the models is smaller than this spread,
+the data do not clearly favour one model.
+
+## Observed versus predicted
+
+```{r plot, fig.width = 5, fig.height = 4}
+p <- cv_b$predictions
+plot(p$observed, p$predicted, xlab = "Observed G3",
+     ylab = "Out-of-fold predicted G3", pch = 16, col = "#00000055")
+abline(0, 1, lty = 2)
+```
+
+Points on the dashed line would be perfect predictions. The linear models
+tend to overpredict students who scored 0 (those who did not take the final
+exam), which is a limitation of a linear model for this outcome.
