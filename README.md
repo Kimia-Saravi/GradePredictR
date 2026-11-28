@@ -3,7 +3,7 @@
 An R package that predicts the final mathematics grade (`G3`) of secondary-school students and evaluates the prediction error with cross-validation.
 
 **Course:** STAT 8670, Computational Methods in Statistics (Fall 2026)
-**Group:** GradePredictR
+**Group:** Group8
 **Members:** Zidu Peng, Kimia Daliran Saravi, Qiaoting Gao
 **Contact:** zpeng9@student.gsu.edu, kdaliransaravi1@student.gsu.edu, qgao3@student.gsu.edu
 
