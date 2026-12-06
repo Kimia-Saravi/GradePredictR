@@ -7,7 +7,7 @@ author:
     email: kdaliransaravi1@student.gsu.edu
   - name: Qiaoting Gao
     email: qgao3@student.gsu.edu
-date: "STAT 8670, Fall 2026 (Group 8), Georgia State University"
+subtitle: "STAT 8670, Fall 2026 (Group 8), Georgia State University"
 abstract: |
   A prediction rule for student grades is only useful if we know how large its errors are for students it has not seen. We present GradePredictR, an R package that fits two linear regression models for the final mathematics grade in the UCI Student Performance data and estimates their out-of-sample error by cross-validation. K-fold cross-validation with optional repeats, leave-one-out cross-validation and repeated random train/test splits are implemented directly in the package and report MSE, RMSE and MAE. We checked the code against boot::cv.glm. For leave-one-out the two implementations agree to about 1e-14, and for 5-fold they give identical results. We then compared a model with three predictors and one with six, using K = 5 and K = 10, and compared the running time with the reference function. The typical prediction error is about 4.3 grade points on the 0 to 20 scale for both models, and the larger model improves it by only about 0.02 points. Our implementation took about 1.5 to 2 times less time than the reference in these runs. A single random 80/20 split varies much more than the difference between the models, so repeated evaluation is needed. Students with a final grade of zero are the main failure case.
 format:
