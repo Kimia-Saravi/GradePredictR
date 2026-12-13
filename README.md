@@ -3,7 +3,7 @@
 An R package that predicts the final mathematics grade (`G3`) of secondary-school students and evaluates the prediction error with cross-validation.
 
 **Course:** STAT 8670, Computational Methods in Statistics (Fall 2026)
-**Group:** Group8
+**Group:** Group 8
 **Members:** Zidu Peng, Kimia Daliran Saravi, Qiaoting Gao
 **Contact:** zpeng9@student.gsu.edu, kdaliransaravi1@student.gsu.edu, qgao3@student.gsu.edu
 
@@ -20,7 +20,7 @@ An R package that predicts the final mathematics grade (`G3`) of secondary-schoo
 
 ```r
 # install.packages("remotes")
-remotes::install_github("Kimia-Saravi/GradePredictR", ref = "v0.1.0", build_vignettes = TRUE)
+remotes::install_github("Kimia-Saravi/GradePredictR", ref = "v0.1.1", build_vignettes = TRUE)
 
 # a local copy of the source folder
 install.packages(".", repos = NULL, type = "source")
